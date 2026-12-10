@@ -1,6 +1,6 @@
 {
   "name": "quick-notes-kit",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "本地记事本、TOTP 验证码与常用开发工具桌面应用",
   "main": "./out/main/index.js",
   "author": "Quick Notes Kit",

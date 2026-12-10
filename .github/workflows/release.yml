@@ -1,6 +1,6 @@
 name: Release
 
-# 推送 v1.0.5 形式的标签时触发，标签需与 package.json 的 version 一致。
+# 推送 v 前缀版本标签（如 v1.0.6）时触发，标签需与 package.json 的 version 一致。
 on:
   push:
     tags:
