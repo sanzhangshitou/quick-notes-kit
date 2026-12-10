@@ -1,10 +1,13 @@
-# Normalize text files by default.
+# 文本文件统一按 LF 存储，检出时不转换换行符。
 * text=auto eol=lf
 
-# Keep common source and config files on LF.
+# 源码与配置文件保持 LF。
 *.ts text eol=lf
+*.tsx text eol=lf
+*.mts text eol=lf
 *.vue text eol=lf
 *.js text eol=lf
+*.jsx text eol=lf
 *.mjs text eol=lf
 *.cjs text eol=lf
 *.json text eol=lf
@@ -13,21 +16,49 @@
 *.yaml text eol=lf
 *.md text eol=lf
 *.css text eol=lf
+*.scss text eol=lf
 *.html text eol=lf
 *.svg text eol=lf
+*.xml text eol=lf
 *.plist text eol=lf
+*.sh text eol=lf
 
-# Windows command scripts usually expect CRLF.
+# Windows 命令脚本通常期望 CRLF。
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 
-# Binary assets should never be line-normalized.
+# 二进制资源不做行尾归一化，避免文件损坏。
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
 *.ico binary
 *.icns binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.tar binary
 *.exe binary
 *.dll binary
+*.so binary
+*.dylib binary
+*.node binary
+*.wasm binary
 *.pak binary
 *.bin binary
 *.dat binary
+*.dmg binary
+*.AppImage binary
+*.snap binary
+*.deb binary
+*.blockmap binary
+*.sqlite binary
+*.sqlite3 binary

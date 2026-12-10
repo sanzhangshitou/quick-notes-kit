@@ -1,34 +1,60 @@
-node_modules
-dist
-out
-.DS_Store
-.eslintcache
-*.log*
-.vscode
+# 依赖与包管理器缓存
+node_modules/
+.pnpm-store/
 
-# Local app data and temporary exports
+# 构建与打包输出
+dist/
+dist-release/
+out/
+*.tsbuildinfo
+
+# 日志与临时文件
+*.log*
+logs/
+installer.log
+*.tmp
+*.temp
+
+# 缓存与覆盖率
+.eslintcache
+.cache/
+coverage/
+
+# 环境变量（保留示例文件）
+.env
+.env.*
+!.env.example
+
+# 本地应用数据与导出备份
 *.sqlite
 *.sqlite-journal
 *.sqlite-shm
 *.sqlite-wal
+*.sqlite3
 *.db
-*.tmp
-*.temp
-installer.log
 
-# Package and installer artifacts
+# 安装包与发布产物
 *.blockmap
 *.exe
 *.dmg
 *.AppImage
 *.snap
 *.deb
+*.tgz
 
-# Electron builder metadata
+# Electron builder 元数据
 builder-debug.yml
 builder-effective-config.yaml
 latest.yml
 
-# OS/editor noise
+# 编辑器与 IDE
+.vscode/
+.idea/
+.fleet/
+*.local
+
+# 操作系统噪声
+.DS_Store
 Thumbs.db
 Desktop.ini
+ehthumbs.db

@@ -1,6 +1,10 @@
 out
 dist
+dist-release
+coverage
 pnpm-lock.yaml
-LICENSE.md
+LICENSE
 tsconfig.json
 tsconfig.*.json
+*.sqlite
+*.sqlite-*

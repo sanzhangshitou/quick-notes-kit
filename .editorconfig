@@ -1,24 +1,30 @@
 root = true
 
+# 默认使用 UTF-8、LF、2 空格缩进，并保证文件以换行结尾。
 [*]
 charset = utf-8
+end_of_line = lf
 indent_style = space
 indent_size = 2
-end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
+max_line_length = 100
 
+# Markdown 中的行尾空格可能是有意义的（例如换行）。
 [*.md]
 trim_trailing_whitespace = false
 
-[*.{yml,yaml,json,jsonc}]
+[*.{yml,yaml,json,jsonc,ts,tsx,mts,js,jsx,mjs,cjs,vue,css,html}]
 indent_size = 2
 
-[*.{ts,js,mjs,cjs,vue,css,html}]
-indent_size = 2
+# diff/patch 内容中的行尾空格需要保留。
+[*.{diff,patch}]
+trim_trailing_whitespace = false
 
-[*.ps1]
+# Windows 脚本使用 CRLF，避免在 PowerShell / cmd 中执行异常。
+[*.{bat,cmd,ps1}]
 end_of_line = crlf
 
-[*.{png,ico,icns,exe,dll,pak,bin,dat}]
+# 二进制资源不做换行符规范化，也不要求末尾换行。
+[*.{png,ico,icns,exe,dll,pak,bin,dat,snap,deb,AppImage}]
 insert_final_newline = false

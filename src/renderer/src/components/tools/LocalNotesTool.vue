@@ -110,7 +110,7 @@ async function createDraft(): Promise<void> {
 }
 
 async function saveNote(): Promise<void> {
-  if (!canPersist.value) return
+  if (!canPersist.value || saving.value) return
   saving.value = true
   saveState.value = 'saving'
   try {
@@ -123,12 +123,10 @@ async function saveNote(): Promise<void> {
 
     const saved = wasDraft
       ? await window.api.notes.create(payload)
-      : selectedId.value == null
-        ? await window.api.notes.create(payload)
-        : await window.api.notes.update({
-            id: selectedId.value,
-            ...payload
-          })
+      : await window.api.notes.update({
+          id: selectedId.value as number,
+          ...payload
+        })
 
     notes.value = wasDraft
       ? [saved, ...notes.value]

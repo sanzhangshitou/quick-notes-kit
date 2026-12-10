@@ -18,6 +18,7 @@ export class AppShell {
       minWidth: 1100,
       minHeight: 760,
       show: false,
+      backgroundColor: '#f4f6f8',
       autoHideMenuBar: true,
       ...(process.platform === 'linux' ? { icon: linuxWindowIcon } : {}),
       ...(process.platform === 'win32' && windowIconPath ? { icon: windowIconPath } : {}),

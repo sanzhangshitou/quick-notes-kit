@@ -46,7 +46,10 @@ dist-release/                   独立验证时生成的发布包
 pnpm install        # 安装依赖
 pnpm dev            # 启动开发环境
 pnpm start          # 预览构建结果
+pnpm format         # Prettier 格式化
+pnpm format:check   # 检查格式
 pnpm lint           # ESLint 校验
+pnpm lint:fix       # 自动修复 ESLint 问题
 pnpm typecheck      # TypeScript 校验
 pnpm build          # 生产构建
 pnpm build:win      # 生成 Windows 安装包

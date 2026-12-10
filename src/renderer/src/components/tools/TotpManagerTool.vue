@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 interface TotpDisplayRecord {
   id: number
@@ -21,8 +21,6 @@ const loading = ref(false)
 const saving = ref(false)
 const message = ref('')
 let refreshTimer: ReturnType<typeof setInterval> | null = null
-
-const sortedAccounts = computed(() => accounts.value)
 
 async function loadAccounts(): Promise<void> {
   loading.value = true
@@ -156,11 +154,11 @@ onBeforeUnmount(() => {
         </div>
         <p v-if="message" class="muted-text">{{ message }}</p>
         <div v-if="loading" class="notes-empty">正在加载验证码...</div>
-        <div v-else-if="sortedAccounts.length === 0" class="notes-empty">
+        <div v-else-if="accounts.length === 0" class="notes-empty">
           还没有验证码账户，先添加一条。
         </div>
         <div v-else class="totp-list">
-          <article v-for="account in sortedAccounts" :key="account.id" class="totp-card">
+          <article v-for="account in accounts" :key="account.id" class="totp-card">
             <div class="totp-card-head">
               <div>
                 <strong>{{ account.issuer }}</strong>

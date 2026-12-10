@@ -1,18 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import Base64Tool from './components/tools/Base64Tool.vue'
-import ColorConverterTool from './components/tools/ColorConverterTool.vue'
-import HashGeneratorTool from './components/tools/HashGeneratorTool.vue'
-import JsonFormatterTool from './components/tools/JsonFormatterTool.vue'
-import JsonPhpArrayTool from './components/tools/JsonPhpArrayTool.vue'
-import LocalNotesTool from './components/tools/LocalNotesTool.vue'
-import PasswordGeneratorTool from './components/tools/PasswordGeneratorTool.vue'
-import RegexTesterTool from './components/tools/RegexTesterTool.vue'
-import TextStatsTool from './components/tools/TextStatsTool.vue'
-import TimestampConverterTool from './components/tools/TimestampConverterTool.vue'
-import TotpManagerTool from './components/tools/TotpManagerTool.vue'
-import UnitConverterTool from './components/tools/UnitConverterTool.vue'
-import UrlCodecTool from './components/tools/UrlCodecTool.vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { tools } from './data/tools'
 import type { ToolId } from './types'
 import ToolView from './views/ToolView.vue'
@@ -23,19 +10,25 @@ const updateMessage = ref('')
 const canRestartUpdate = ref(false)
 
 const toolComponents = {
-  'local-notes': LocalNotesTool,
-  'totp-manager': TotpManagerTool,
-  'json-php-array': JsonPhpArrayTool,
-  'text-stats': TextStatsTool,
-  'json-formatter': JsonFormatterTool,
-  'timestamp-converter': TimestampConverterTool,
-  base64: Base64Tool,
-  'url-codec': UrlCodecTool,
-  'password-generator': PasswordGeneratorTool,
-  'hash-generator': HashGeneratorTool,
-  'unit-converter': UnitConverterTool,
-  'color-converter': ColorConverterTool,
-  'regex-tester': RegexTesterTool
+  'local-notes': defineAsyncComponent(() => import('./components/tools/LocalNotesTool.vue')),
+  'totp-manager': defineAsyncComponent(() => import('./components/tools/TotpManagerTool.vue')),
+  'json-php-array': defineAsyncComponent(() => import('./components/tools/JsonPhpArrayTool.vue')),
+  'text-stats': defineAsyncComponent(() => import('./components/tools/TextStatsTool.vue')),
+  'json-formatter': defineAsyncComponent(() => import('./components/tools/JsonFormatterTool.vue')),
+  'timestamp-converter': defineAsyncComponent(
+    () => import('./components/tools/TimestampConverterTool.vue')
+  ),
+  base64: defineAsyncComponent(() => import('./components/tools/Base64Tool.vue')),
+  'url-codec': defineAsyncComponent(() => import('./components/tools/UrlCodecTool.vue')),
+  'password-generator': defineAsyncComponent(
+    () => import('./components/tools/PasswordGeneratorTool.vue')
+  ),
+  'hash-generator': defineAsyncComponent(() => import('./components/tools/HashGeneratorTool.vue')),
+  'unit-converter': defineAsyncComponent(() => import('./components/tools/UnitConverterTool.vue')),
+  'color-converter': defineAsyncComponent(
+    () => import('./components/tools/ColorConverterTool.vue')
+  ),
+  'regex-tester': defineAsyncComponent(() => import('./components/tools/RegexTesterTool.vue'))
 } as const
 
 function syncFromHash(): void {
