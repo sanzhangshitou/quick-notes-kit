@@ -13,11 +13,11 @@
 
 ## 下载安装
 
-安装包发布在 [GitHub Releases](https://github.com/sanzhangshitou/quick-notes-kit/releases)：
+安装包发布在 [GitHub Releases](https://github.com/sanzhangshitou/quick-notes-kit/releases)，当前最新版本：[v1.0.7](https://github.com/sanzhangshitou/quick-notes-kit/releases/tag/v1.0.7)。
 
-- Windows：下载 `quick-notes-kit-x.y.z-setup.exe`
-- macOS：下载 `.dmg` 或 `.zip`（CI 构建未签名）
-- Linux：下载 `.AppImage` 或 `.deb`
+- Windows：下载 `quick-notes-kit-1.0.7-setup.exe`
+- macOS（arm64）：下载 `quick-notes-kit-1.0.7.dmg` 或 `quick-notes-kit-1.0.7-arm64-mac.zip`（CI 构建未签名）
+- Linux：下载 `quick-notes-kit-1.0.7.AppImage` 或 `quick-notes-kit_1.0.7_amd64.deb`
 
 macOS 首次打开未签名应用时，可能需要在“系统设置 → 隐私与安全性”中允许运行，或右键选择“打开”。
 
@@ -90,13 +90,13 @@ pnpm build
 
 推送 `v` 前缀标签后，[release.yml](.github/workflows/release.yml) 会并行构建三端产物，并统一发布到同一个 GitHub Release，Release Notes 自动生成。
 
-1. 修改 `package.json` 中的 `version`，例如 `1.0.6`
+1. 修改 `package.json` 中的 `version`，例如 `1.0.7`
 2. 提交并推送代码到 `master`
 3. 创建并推送与版本一致的标签：
 
 ```bash
-git tag v1.0.6
-git push origin v1.0.6
+git tag v1.0.7
+git push origin v1.0.7
 ```
 
 CI 产物：
@@ -107,7 +107,7 @@ CI 产物：
 
 注意事项：
 
-- 只有 `v` 前缀标签会触发，例如 `v1.0.6`；不要使用 `1.0.6`
+- 只有 `v` 前缀标签会触发，例如 `v1.0.7`；不要使用 `1.0.7`
 - 标签必须与 `package.json` 的 `version` 一致，安装包版本取自 `package.json`
 - 同一版本只推一次标签，避免重复触发、重复发布
 

@@ -56,7 +56,8 @@ If tests are added, prefer `*.test.ts` and place them near the feature or under 
 ## Release & Versioning
 
 - `package.json` `version` is the single source of truth for the application version.
-- Release tags use the `vX.Y.Z` form (for example `v1.0.6`) and must match `package.json`.
+- Release tags use the `vX.Y.Z` form (for example `v1.0.7`) and must match `package.json`.
+- The current published release is `v1.0.7`; update the README download section when a new release is published.
 - Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds Windows NSIS, macOS DMG/ZIP, and Linux AppImage/DEB artifacts and publishes them to one GitHub Release.
 - CI packages with electron-builder `--publish never`; `softprops/action-gh-release` uploads the artifacts. Do not switch CI to electron-builder publishing, because the generic OSS feed in `electron-builder.yml` is reserved for in-app auto-updates.
 - macOS CI artifacts are unsigned, and Linux CI skips snap because `snapcraft` is unavailable on the runner.
