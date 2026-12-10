@@ -44,6 +44,8 @@ nsis:
   deleteAppDataOnUninstall: false
 mac:
   icon: build/mac/icon.icns
+  # zip 默认使用 productName（中文会被过滤），这里统一改成包名前缀。
+  artifactName: ${name}-${version}-${arch}-mac.${ext}
   entitlementsInherit: build/mac/entitlements.mac.plist
   extendInfo:
     NSCameraUsageDescription: Application requests access to the device's camera.
