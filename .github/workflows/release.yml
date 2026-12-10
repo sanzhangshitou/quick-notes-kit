@@ -1,11 +1,10 @@
 name: Release
 
-# 推送 v1.0.5 或 1.0.5 形式的标签时触发，三端打包完成后统一发布到 GitHub Release。
+# 推送 v1.0.5 形式的标签时触发，标签需与 package.json 的 version 一致。
 on:
   push:
     tags:
       - 'v*'
-      - '[0-9]*'
 
 permissions:
   contents: write
